@@ -1,3 +1,9 @@
+## Current suspended exhibit (December 2026)
+
+The homepage now uses the suspended hair garden in `live/scene.js`. Its 7,800 fibres are shaped in browser coordinates to cover the tilted mannequin cap and fall under gravity. This shape is procedural and does not update the Blender master or its exports. The older Blender exports remain available for the original plinth study.
+
+`live/flowers.js` builds the cosmos, orchids, stems and buds. `live/butterflies.js` builds and animates the three butterflies. Root anchoring and damped guide springs drive fibre deformation. The mobile composition places the exhibit before the copy so the cord reaches the page top. Three.js is bundled locally with its MIT licence. The supplied reference is the static loading/error poster.
+
 # Blonde exhibit groom study
 
 The Blender scene builds an editable set of 7,800 tapered fibres, a matte display head and a warm-white plinth. It renders front and three-quarter checks. Run with Blender 4.3.2:

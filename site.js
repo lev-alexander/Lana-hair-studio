@@ -18,7 +18,7 @@ document.querySelector('#stage').addEventListener('garden-error', () => { toggle
 setPaused(paused);
 toggle.addEventListener('click', () => setPaused(!paused));
 reduced.addEventListener('change', e => setPaused(e.matches));
-import('./garden-scene.js').catch(error => {
+import('./garden-scene.js?v=cycles-cache-2').catch(error => {
   console.error('Garden scene could not start', error);
   document.querySelector('#status').textContent='The hair garden';
   toggle.hidden=true;

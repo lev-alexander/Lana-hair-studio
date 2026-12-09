@@ -56,3 +56,9 @@ for g in groups.values():
 cord=bpy.data.objects['Cord attachment · plate local'];manifest['cord']=cv(cord.matrix_world.translation)
 (out/'ornaments.bin.gz').write_bytes(gzip.compress(binary,compresslevel=9,mtime=0));(out/'manifest.json').write_text(json.dumps(manifest,separators=(',',':')))
 print('EXPORT',len(splines),'fibres',len(groups),'groups',len(binary),'mesh bytes')
+
+# Preserve the authored taper, rather than guessing a new tip profile in JS.
+radii=bytearray()
+for spline in splines:
+ for point in list(spline.points)[::2]:radii.extend(struct.pack("<H",round(max(0,min(1,point.radius))*65535)))
+(out/"radii.bin.gz").write_bytes(gzip.compress(radii,mtime=0))

@@ -133,17 +133,24 @@ async function start() {
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{rootMargin:'100px'}).observe(host);
   const diagnostics={mode:'cycles-projection-on-3d-groom',strands:count,nodes,meshes:manifest.groups.length,coverageVertices:vertices,frame:0,maxDisplacement:0};
   window.gardenDiagnostics=diagnostics;
-  window.addEventListener('garden-rest',()=>{field.forEach(v=>v.set(0,0,0));velocity.forEach(v=>v.set(0,0,0));interacting=false;renderer.render(scene,camera);});
+  window.addEventListener('garden-rest',()=>{field.forEach(v=>v.set(0,0,0));velocity.forEach(v=>v.set(0,0,0));interacting=false;stir=0;renderer.render(scene,camera);});
+  let stir=0,stirTime=0,firstFrame=0;
+  window.addEventListener('garden-stir',()=>{stir=1;stirTime=performance.now()/1000;});
   function frame(now){
     requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||.016,.033);last=now;
     if(!visible||document.hidden)return;
+    if(!firstFrame)firstFrame=now;
+    const time=(now-firstFrame)/1000;
     if(!window.gardenPaused&&!audit){
       for(let i=0;i<field.length;i++){
         const r=fieldRest[i],o=field[i],v=velocity[i],dx=r.x-pointer.x,dy=r.y-pointer.y,d=Math.hypot(dx,dy);
-        const influence=interacting?Math.max(0,1-d/.65)**2:0;
-        const fx=influence*dx/(d+.06)*.32,fy=influence*dy/(d+.06)*.06;
-        v.x+=(fx-35*o.x-10*v.x)*dt;v.y+=(fy-35*o.y-10*v.y)*dt;
-        o.addScaledVector(v,dt);o.clampLength(0,.016);
+        const influence=interacting?Math.max(0,1-d/.8)**2:0;
+        const entrance=Math.min(1,Math.max(0,(time-1)/2));
+        const idle=.0035*Math.sin(time*.72+r.y*.65)*entrance;
+        const pulse=stir*Math.exp(-Math.max(0,now/1000-stirTime)*1.5)*Math.sin((now/1000-stirTime)*5.5-r.y*.55)*.045;
+        const fx=influence*dx/(d+.06)*2.0+28*(idle+pulse),fy=influence*dy/(d+.06)*.25;
+        v.x+=(fx-28*o.x-8*v.x)*dt;v.y+=(fy-28*o.y-8*v.y)*dt;
+        o.addScaledVector(v,dt);o.clampLength(0,.035);
       }
     }
     renderer.render(scene,camera);diagnostics.frame++;diagnostics.maxDisplacement=Math.max(...field.map(v=>v.length()));

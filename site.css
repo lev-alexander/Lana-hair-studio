@@ -20,3 +20,5 @@
 }
 @media(max-width:700px){.scene-poster{object-position:center}.hero-kicker{max-width:150px}}
 @media(max-width:700px){.hero-title .hair-word{top:78%}}
+
+.stir-hair{position:absolute;bottom:143px;right:4.2vw;z-index:4;border:1px solid #ccc4b9;background:#fff;padding:9px 15px;font-size:13px;cursor:pointer}.stir-hair[hidden]{display:none}@media(max-width:700px){.stir-hair{right:24px;bottom:110px;padding:8px 12px;font-size:12px}}

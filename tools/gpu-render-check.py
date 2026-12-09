@@ -86,13 +86,13 @@ def main():
   field=np.zeros((128,3),np.float64);velocity=field.copy();grid=np.array([[-1.45+(i%8)*3.1/7,-.055+(i//8)*4.65/15] for i in range(128)]);pointer=np.array([-.45,2.9]);dt=1/60
   if args.pointer:
    for step in range(120):
-    delta=grid-pointer;d=np.linalg.norm(delta,axis=1);influence=np.maximum(0,1-d/.65)**2
-    fx=influence*delta[:,0]/(d+.06)*.32;fy=influence*delta[:,1]/(d+.06)*.06
-    velocity[:,0]+=(fx-35*field[:,0]-10*velocity[:,0])*dt;velocity[:,1]+=(fy-35*field[:,1]-10*velocity[:,1])*dt
-    field+=velocity*dt;length=np.linalg.norm(field,axis=1);field*=np.minimum(1,.016/np.maximum(length,1e-30))[:,None]
+    delta=grid-pointer;d=np.linalg.norm(delta,axis=1);influence=np.maximum(0,1-d/.8)**2
+    fx=influence*delta[:,0]/(d+.06)*2.0;fy=influence*delta[:,1]/(d+.06)*.25
+    velocity[:,0]+=(fx-28*field[:,0]-8*velocity[:,0])*dt;velocity[:,1]+=(fy-28*field[:,1]-8*velocity[:,1])*dt
+    field+=velocity*dt;length=np.linalg.norm(field,axis=1);field*=np.minimum(1,.035/np.maximum(length,1e-30))[:,None]
   displacement=np.ascontiguousarray(field.astype(np.float32));G.glUniform3fv(G.glGetUniformLocation(p,b'deformation[0]'),128,displacement.ctypes.data)
   info['maximum_field_displacement_world']=float(np.linalg.norm(field,axis=1).max());info['pointer_world']=pointer.tolist() if args.pointer else None;info['simulated_frames']=120 if args.pointer else 0
-  assert info['maximum_field_displacement_world']<=.016000001
+  assert info['maximum_field_displacement_world']<=.035000001
  rgba=np.asarray(Image.open(args.assets/'poster.png').convert('RGBA'));assert rgba.shape==(height,width,4)
  # Exact 1:1 rest sampling: GL texture origin is bottom-left.
  pixels=np.ascontiguousarray(rgba[::-1]);tex=U();G.glGenTextures(1,C.byref(tex));G.glBindTexture(0x0DE1,tex);G.glTexParameteri(0x0DE1,0x2801,0x2601);G.glTexParameteri(0x0DE1,0x2800,0x2601);G.glTexParameteri(0x0DE1,0x2802,0x812F);G.glTexParameteri(0x0DE1,0x2803,0x812F);G.glTexImage2D(0x0DE1,0,0x8058,width,height,0,0x1908,0x1401,pixels.ctypes.data);G.glUniform1i(G.glGetUniformLocation(p,b'beauty'),0);G.glUniform3f(G.glGetUniformLocation(p,b'displacement'),args.shift,0,0)

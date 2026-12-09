@@ -1,24 +1,16 @@
 {
-  "vendor": "Mesa",
-  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
-  "shading_language": "OpenGL ES GLSL ES 3.20",
-  "production_shader_sha256": "42749910975c1ed4fc8c7a6b11a8488373b549e907bcc4f990c1fa33e06a7763",
-  "maximum_field_displacement_world": 0.0,
-  "pointer_world": null,
-  "simulated_frames": 0,
-  "proxy_vertices": 24897,
-  "width": 1024,
-  "height": 1536,
-  "meshes": 20,
-  "shift_world": 0.0,
-  "mean_abs_rgb_white": 0.015883166909477543,
-  "foreground_mean_abs_rgb_white": 0.043697079107083266,
-  "p99_abs_rgb_white": 0.4274509803921376,
-  "max_abs_rgb_white": 0.670588235294133,
-  "pixels_error_gt_3_fraction": 0.0,
-  "mean_abs_alpha": 0.0,
-  "max_abs_alpha": 0.0,
-  "expected_visible_pixels": 555716,
-  "render_visible_pixels": 555716
+  "renderer": "Mesa llvmpipe EGL/GLES3, software GPU; browser hardware performance unverified",
+  "source": "approved textured-hair-garden.blend + approved Cycles RGBA",
+  "rest_white_rgb_mae": 0.31691148546,
+  "rest_white_rgb_p99": 10,
+  "note": "Separate source-groom lock layers, not whole-image displacement. Head/flower appearance retains approved fixed-camera radiance; isolated butterfly bake supports native geometry flight/flaps. Standalone comparison lacks the runtime cord extension.",
+  "physics": {
+    "locks": 8,
+    "nodes_per_lock": 12,
+    "source_fibres": 15600,
+    "root_max_displacement": 0,
+    "horizontal_peak_world": 0.08299350280638598,
+    "settled_after_seconds": 6,
+    "settled_max_world": 1.1014391387984233e-07
+  }
 }

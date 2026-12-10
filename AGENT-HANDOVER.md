@@ -10,8 +10,10 @@ Updated 10 December 2026. The editorial update affects the page and product-anim
 | Fit each composition to the screen | Use the small viewport height for stable framing with mobile browser chrome visible. Cap display type with both width and height. Allow content sections to grow when their copy requires extra space. |
 | One editorial serif and restrained labels | Use local Bodoni Moda variable roman and italic throughout the main copy. Use DM Sans for masthead, small labels and functional links. Licence files sit beside the font assets. |
 | Three blocks of type around the moving hair | Set Haute/Couture upper left, Oscar/Winning right and Hair lower left. The poster and alpha WebGL stage share the same footprint and composite over the desktop headline. In portrait, place the left blocks in front so full words stay legible while the right block retains the overlap. Preserve the existing groom, pointer hit area and flower/butterfly behaviour. |
-| Correct the scissors and bundle | Register both blade PNGs to their actual pin centres. Animate a single cut around the common steel pin with a five-degree resting opening. Rotate the bundle to put the tied end northwest. |
+| Correct the scissors and bundle | Register both blade PNGs to their actual pin centres. Trim the facing blade profiles with complementary CSS clips and animate one cut around the common steel pin. The resting rotation offset is 1.8° and the corresponding tips stay slightly apart. The enlarged bundle keeps its tied end northwest. |
 | Simplify the contact panel | Warm cream background, one serif heading, product copy and an Instagram enquiry link. Remove the promotional kickers. |
+
+The wide landscape hero uses larger type and a lower display optical size to keep the fine Bodoni strokes legible. The centre panel uses a warm directional gradient behind the product cutouts.
 
 `scissors.css` owns the artwork placement, sprites and cut timing. `site.js` cues the cut once when the second panel is in view. The base CSS shows the resting pose if the animation is unavailable or reduced motion is enabled.
 

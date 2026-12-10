@@ -1,0 +1,152 @@
+.scissors {
+  --pivot-x: 49.72%;
+  --pivot-y: 50.29%;
+  --display-angle: -19deg;
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  z-index: 1;
+  width: min(42vw, 67svh, 640px);
+  aspect-ratio: 1774 / 700;
+  transform: rotate(var(--display-angle));
+  transform-origin: var(--pivot-x) var(--pivot-y);
+  pointer-events: none;
+}
+
+.scissor-assembly {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 9px #2b241318);
+}
+
+.scissor-half {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scissor-top {
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transform-origin: var(--pivot-x) var(--pivot-y);
+  --open-angle: -13deg;
+  --rest-angle: -2.5deg;
+  transform: rotate(var(--rest-angle));
+}
+
+.scissor-bottom {
+  /* Offset this sprite by the 7px x 2px difference between its hole and the shared hinge. */
+  top: -0.29%;
+  left: -0.39%;
+  transform-origin: 50.11% 50.58%;
+  --open-angle: 13deg;
+  --rest-angle: 2.5deg;
+  transform: rotate(var(--rest-angle));
+}
+
+.hinge {
+  position: absolute;
+  z-index: 2;
+  top: var(--pivot-y);
+  left: var(--pivot-x);
+  width: 5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 35deg,
+    #828383,
+    #f1f2ef 19%,
+    #a7a8a6 33%,
+    #4d4f4f 49%,
+    #e5e6e2 71%,
+    #5b5d5d 89%,
+    #828383
+  );
+  box-shadow: 0 0 0 1px #424442, inset 0 0 1px 1px #ffffff8f;
+}
+
+.hinge::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: inherit;
+  background: linear-gradient(140deg, #525351, #d4d5d0 42%, #efefea 67%, #747572);
+  box-shadow: 0 0 0 1px #5557;
+}
+
+.hair-bundle {
+  --display-angle: -38deg;
+  position: absolute;
+  right: 11%;
+  bottom: 1%;
+  z-index: 1;
+  width: auto;
+  height: min(43svh, 34vw, 410px);
+  transform: rotate(var(--display-angle));
+  filter: drop-shadow(0 8px 9px #4d35151a);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .worlds.is-visible .scissors,
+  .worlds.is-visible .hair-bundle {
+    animation: tools-enter 850ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .scissors {
+    --intro-x: -35%;
+  }
+
+  .hair-bundle {
+    --intro-x: 35%;
+  }
+
+  .worlds.is-visible .scissor-half {
+    animation: scissor-cut 520ms 620ms cubic-bezier(.45, 0, .68, 1) both;
+  }
+}
+
+@keyframes tools-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--intro-x)) rotate(var(--display-angle));
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(var(--display-angle));
+  }
+}
+
+@keyframes scissor-cut {
+  from {
+    transform: rotate(var(--open-angle));
+  }
+
+  to {
+    transform: rotate(var(--rest-angle));
+  }
+}
+
+@media (max-width: 700px) {
+  .scissors {
+    left: 6%;
+    width: min(61vw, 55svh, 390px);
+  }
+
+  .hair-bundle {
+    right: 12%;
+    bottom: 3%;
+    height: min(29svh, 49vw, 235px);
+  }
+}
+
+@media (max-height: 440px) {
+  .hair-bundle {
+    bottom: 0;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "renderer": "Mesa llvmpipe EGL/GLES3, software GPU; browser hardware performance unverified",
+  "source": "approved textured-hair-garden.blend + approved Cycles RGBA",
+  "rest_white_rgb_mae": 0.31691148546,
+  "rest_white_rgb_p99": 10,
+  "note": "Separate source-groom lock layers, not whole-image displacement. Head/flower appearance retains approved fixed-camera radiance; isolated butterfly bake supports native geometry flight/flaps. Standalone comparison lacks the runtime cord extension.",
+  "physics": {
+    "locks": 8,
+    "nodes_per_lock": 12,
+    "source_fibres": 15600,
+    "root_max_displacement": 0,
+    "horizontal_peak_world": 0.08299350280638598,
+    "settled_after_seconds": 6,
+    "settled_max_world": 1.1014391387984233e-07
+  }
+}

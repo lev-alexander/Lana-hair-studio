@@ -1,3 +1,5 @@
+> **Legacy study, not the current preview renderer.** Read [AGENT-HANDOVER.md](../../AGENT-HANDOVER.md) before changing the website. The suspended-exhibit notes below describe an earlier procedural implementation; the current preview uses `garden-scene.js`, `hair-physics.js` and separate baked lock layers.
+
 ## Current suspended exhibit (December 2026)
 
 The homepage now uses the suspended hair garden in `live/scene.js`. Its 7,800 fibres are shaped in browser coordinates to cover the tilted mannequin cap and fall under gravity. This shape is procedural and does not update the Blender master or its exports. The older Blender exports remain available for the original plinth study.

@@ -1,6 +1,19 @@
 # Lana Hair Studio — agent handover
 
-Updated 10 December 2026. Read this before changing the groom, renderer or deployment. The current motion is a shipped candidate, not a user-approved final animation.
+Updated 10 December 2026. The editorial update affects the page and product-animation layers. The garden renderer, assets and motion solver still use the independent-lock build documented below.
+
+## Editorial brief and implementation
+
+| Client note | Technical treatment |
+| --- | --- |
+| Move between the three sections | Native CSS scroll snap for fine-pointer desktop at usable heights. Touch keeps native vertical scrolling so horizontal brushing can drive the groom. The down arrows and masthead contact link are regular anchors. |
+| Fit each composition to the screen | Use the small viewport height for stable framing with mobile browser chrome visible. Cap display type with both width and height. Allow content sections to grow when their copy requires extra space. |
+| One editorial serif and restrained labels | Use local Bodoni Moda variable roman and italic throughout the main copy. Use DM Sans for masthead, small labels and functional links. Licence files sit beside the font assets. |
+| Three blocks of type around the moving hair | Set Haute/Couture upper left, Oscar/Winning right and Hair lower left. The poster and alpha WebGL stage share the same footprint and composite over the desktop headline. In portrait, place the left blocks in front so full words stay legible while the right block retains the overlap. Preserve the existing groom, pointer hit area and flower/butterfly behaviour. |
+| Correct the scissors and bundle | Register both blade PNGs to their actual pin centres. Animate a single cut around the common steel pin with a five-degree resting opening. Rotate the bundle to put the tied end northwest. |
+| Simplify the contact panel | Warm cream background, one serif heading, product copy and an Instagram enquiry link. Remove the promotional kickers. |
+
+`scissors.css` owns the artwork placement, sprites and cut timing. `site.js` cues the cut once when the second panel is in view. The base CSS shows the resting pose if the animation is unavailable or reduced motion is enabled.
 
 ## Resume here
 
@@ -23,10 +36,10 @@ The hero is the approved suspended blonde groom: full sideways-swept crown, loos
 The three page sections are:
 
 1. Hero sculpture in front of oversized mixed-font typography: “Haute-couture, Oscar-winning hair.”
-2. “Used by Hollywood, Broadway, the West End, and seen on red carpets around the world.” A transparent hair bundle and two hinged scissor halves enter; text follows after 0.5 seconds. The scissors make one cut.
-3. “For wigmakers, hair designers and extension specialists.” / “Personally matched by Lana for colour and texture. Hair designer since 2002.” / “Send Lana a reference”, linking to Instagram @lanahairstudio.
+2. “Used by Hollywood, Broadway, the West End, and seen on red carpets around the world.” A transparent hair bundle and two hinged scissor halves enter around the type. The scissors make one cut.
+3. “For wigmakers, hair designers and extension specialists.” / “Virgin European hair, personally matched by Lana for colour and texture.” / “Send Lana a reference”, linking to Instagram @lanahairstudio.
 
-Fonts are Bodoni Moda, DM Sans and Italiana, loaded through Google Fonts with system fallbacks. Three.js and its licence are bundled under `vendor/`. This is a buildless static HTML/CSS/ES-module site; there is no application backend or contact-form service.
+Fonts are self-hosted Bodoni Moda and DM Sans with system fallbacks. Three.js and its licence are bundled under `vendor/`. This is a buildless static HTML/CSS/ES-module site; there is no application backend or contact-form service.
 
 ## Source map
 
@@ -35,7 +48,7 @@ All paths below refer to the working source branch; prepend `preview/` when read
 | File | Owns |
 | --- | --- |
 | `index.html`, `site.css` | Three-section copy, responsive layout, typography behind the transparent scene |
-| `site.js` | Section entrance observation, scene import and status; no interaction buttons |
+| `site.js` | Section entrance observation and scene import |
 | `garden-scene.js` | WebGL scene, loading, lock meshes, flower attachment, butterfly flight/flutter, pointer events, fixed camera |
 | `hair-physics.js` | Pure lock spring simulation, swept pointer/finger segment impulses, attachment interpolation |
 | `hair-shaders.js` | Lock deformation and premultiplied appearance shaders |

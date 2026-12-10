@@ -24,7 +24,20 @@
   position: absolute;
   display: block;
   width: 100%;
+  height: 100%;
+}
+
+.scissor-half img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: auto;
+}
+
+.scissor-handle {
+  clip-path: inset(0 0 0 48%);
+  transform-origin: inherit;
+  transform: rotate(var(--handle-angle));
 }
 
 .scissor-top {
@@ -33,9 +46,12 @@
   z-index: 1;
   transform-origin: var(--pivot-x) var(--pivot-y);
   --open-angle: -13deg;
-  /* The lower blade presents its upper edge towards the other blade. */
-  clip-path: polygon(0 51.8%, 39% 50.5%, 45% 48.7%, 48% 0, 100% 0, 100% 100%, 0 100%);
-  transform: rotate(0deg);
+  --handle-angle: -7deg;
+}
+
+.scissor-top .scissor-blade {
+  /* Keep the blade shoulder over the handle join. */
+  clip-path: polygon(0 51.8%, 39% 50.5%, 45% 48.7%, 48% 0, 56% 0, 56% 100%, 0 100%);
 }
 
 .scissor-bottom {
@@ -44,9 +60,11 @@
   left: -0.39%;
   transform-origin: 50.11% 50.58%;
   --open-angle: 13deg;
-  /* The upper blade presents its lower edge towards the other blade. */
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 48% 100%, 45% 53%, 39% 51%, 0 52.2%);
-  transform: rotate(0deg);
+  --handle-angle: 13deg;
+}
+
+.scissor-bottom .scissor-blade {
+  clip-path: polygon(0 0, 56% 0, 56% 100%, 48% 100%, 45% 53%, 39% 51%, 0 52.2%);
 }
 
 .hinge {
@@ -84,12 +102,12 @@
   --display-angle: -38deg;
   position: absolute;
   --offset-x: -50%;
-  --offset-y: 37%;
-  left: 88%;
+  --offset-y: 39%;
+  left: 90%;
   bottom: 0;
   z-index: 1;
   width: auto;
-  height: min(138svh, 92vw, 1520px);
+  height: min(165svh, 110vw, 1820px);
   transform: translate(var(--offset-x), var(--offset-y)) rotate(var(--display-angle));
   filter: drop-shadow(0 8px 9px #4d35151a);
   pointer-events: none;
@@ -143,7 +161,7 @@
   }
 
   .hair-bundle {
-    left: 92%;
-    height: min(68svh, 116vw, 530px);
+    left: 95%;
+    height: min(82svh, 138vw, 630px);
   }
 }

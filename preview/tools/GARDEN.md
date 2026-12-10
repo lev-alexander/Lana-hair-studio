@@ -1,3 +1,5 @@
+Project status, deployment mapping, failed approaches and verification limits are in [AGENT-HANDOVER.md](../AGENT-HANDOVER.md).
+
 # Approved groom: independently moving lock layers
 
 Source master: `textured-hair-garden.blend`, approved 9 December 2026, unchanged. The master contains 15,600 fibres authored in 32 sections (four depth layers × eight columns).

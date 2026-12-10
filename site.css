@@ -139,8 +139,9 @@ main > section {
   border-top: 1px solid #eee8e0;
   padding: 54px var(--gutter);
   background:
-    linear-gradient(90deg, #f6f5f33d, #f6f5f3aa 43%, #f6f5f380),
-    url("./assets/editorial/flower-study.webp") 36% center / cover no-repeat #e4e2df;
+    linear-gradient(#12111050, #12111050),
+    url("./assets/editorial/central-flower.webp") center / cover no-repeat #595755;
+  color: #fffaf2;
 }
 
 .worlds h2 {
@@ -229,11 +230,10 @@ footer a:last-child { justify-self: end; }
   }
   .couture { top: 16%; }
   .oscar { top: 41%; left: 55.4%; }
-  .hair-word { top: 62%; right: 59%; }
+  .hair-word { top: 62%; right: 57.5%; }
 }
 
 @media (orientation: portrait) {
-  .worlds { background-position: center, 20% center; }
   .hero-title {
     width: min(100%, 66.667svh);
     font-size: min(10.3vw, 8svh);

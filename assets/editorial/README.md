@@ -7,4 +7,6 @@ Created with the built-in image-generation tool for this site. Alpha preserved.
 
 - `flower-study.webp`: generated monochrome editorial flower photograph. The middle panel uses it as a trial background behind a translucent CSS wash.
 
+- `central-flower.webp`: current trial background, a generated centred pale bloom and dark stem on grainy charcoal, composed to follow the supplied editorial reference.
+
 Prompts: a transparent-background extraction of only the fourth blonde bundle from the supplied photograph, no table/tape/other bundles; and a two-row transparent product sprite sheet of matching disassembled professional scissors halves, each one blade and one finger ring, with aligned pivot holes, soft silver reflections, no lettering.

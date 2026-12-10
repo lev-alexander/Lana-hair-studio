@@ -33,7 +33,9 @@
   z-index: 1;
   transform-origin: var(--pivot-x) var(--pivot-y);
   --open-angle: -13deg;
-  --rest-angle: -2.5deg;
+  /* The lower blade presents its upper edge towards the other blade. */
+  clip-path: polygon(0 52.1%, 39% 50.5%, 45% 48.7%, 48% 0, 100% 0, 100% 100%, 0 100%);
+  --rest-angle: -0.9deg;
   transform: rotate(var(--rest-angle));
 }
 
@@ -43,7 +45,9 @@
   left: -0.39%;
   transform-origin: 50.11% 50.58%;
   --open-angle: 13deg;
-  --rest-angle: 2.5deg;
+  /* The upper blade presents its lower edge towards the other blade. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 48% 100%, 45% 53%, 39% 51%, 0 52.2%);
+  --rest-angle: 0.9deg;
   transform: rotate(var(--rest-angle));
 }
 
@@ -81,11 +85,11 @@
 .hair-bundle {
   --display-angle: -38deg;
   position: absolute;
-  right: 11%;
-  bottom: 1%;
+  right: 10%;
+  bottom: 4%;
   z-index: 1;
   width: auto;
-  height: min(43svh, 34vw, 410px);
+  height: min(69svh, 46vw, 760px);
   transform: rotate(var(--display-angle));
   filter: drop-shadow(0 8px 9px #4d35151a);
   pointer-events: none;
@@ -141,7 +145,7 @@
   .hair-bundle {
     right: 12%;
     bottom: 3%;
-    height: min(29svh, 49vw, 235px);
+    height: min(34svh, 58vw, 265px);
   }
 }
 

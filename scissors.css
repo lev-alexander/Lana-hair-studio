@@ -34,9 +34,8 @@
   transform-origin: var(--pivot-x) var(--pivot-y);
   --open-angle: -13deg;
   /* The lower blade presents its upper edge towards the other blade. */
-  clip-path: polygon(0 52.1%, 39% 50.5%, 45% 48.7%, 48% 0, 100% 0, 100% 100%, 0 100%);
-  --rest-angle: -0.9deg;
-  transform: rotate(var(--rest-angle));
+  clip-path: polygon(0 51.8%, 39% 50.5%, 45% 48.7%, 48% 0, 100% 0, 100% 100%, 0 100%);
+  transform: rotate(0deg);
 }
 
 .scissor-bottom {
@@ -47,8 +46,7 @@
   --open-angle: 13deg;
   /* The upper blade presents its lower edge towards the other blade. */
   clip-path: polygon(0 0, 100% 0, 100% 100%, 48% 100%, 45% 53%, 39% 51%, 0 52.2%);
-  --rest-angle: 0.9deg;
-  transform: rotate(var(--rest-angle));
+  transform: rotate(0deg);
 }
 
 .hinge {
@@ -85,12 +83,14 @@
 .hair-bundle {
   --display-angle: -38deg;
   position: absolute;
-  right: 10%;
-  bottom: 4%;
+  --offset-x: -50%;
+  --offset-y: 37%;
+  left: 88%;
+  bottom: 0;
   z-index: 1;
   width: auto;
-  height: min(69svh, 46vw, 760px);
-  transform: rotate(var(--display-angle));
+  height: min(138svh, 92vw, 1520px);
+  transform: translate(var(--offset-x), var(--offset-y)) rotate(var(--display-angle));
   filter: drop-shadow(0 8px 9px #4d35151a);
   pointer-events: none;
 }
@@ -117,12 +117,12 @@
 @keyframes tools-enter {
   from {
     opacity: 0;
-    transform: translateX(var(--intro-x)) rotate(var(--display-angle));
+    transform: translate(calc(var(--offset-x, 0%) + var(--intro-x)), var(--offset-y, 0%)) rotate(var(--display-angle));
   }
 
   to {
     opacity: 1;
-    transform: rotate(var(--display-angle));
+    transform: translate(var(--offset-x, 0%), var(--offset-y, 0%)) rotate(var(--display-angle));
   }
 }
 
@@ -132,7 +132,7 @@
   }
 
   to {
-    transform: rotate(var(--rest-angle));
+    transform: rotate(0deg);
   }
 }
 
@@ -143,14 +143,7 @@
   }
 
   .hair-bundle {
-    right: 12%;
-    bottom: 3%;
-    height: min(34svh, 58vw, 265px);
-  }
-}
-
-@media (max-height: 440px) {
-  .hair-bundle {
-    bottom: 0;
+    left: 92%;
+    height: min(68svh, 116vw, 530px);
   }
 }

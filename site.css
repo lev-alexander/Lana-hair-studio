@@ -139,8 +139,8 @@ main > section {
   border-top: 1px solid #eee8e0;
   padding: 54px var(--gutter);
   background:
-    radial-gradient(ellipse at 73% 30%, #fff 0%, transparent 68%),
-    linear-gradient(138deg, #eee9e3 0%, #f9f7f4 45%, #f1ebe4 100%);
+    linear-gradient(90deg, #f6f5f33d, #f6f5f3aa 43%, #f6f5f380),
+    url("./assets/editorial/flower-study.webp") 36% center / cover no-repeat #e4e2df;
 }
 
 .worlds h2 {
@@ -228,11 +228,12 @@ footer a:last-child { justify-self: end; }
     font-variation-settings: "opsz" 72;
   }
   .couture { top: 16%; }
-  .oscar { top: 41%; }
-  .hair-word { top: 62%; }
+  .oscar { top: 41%; left: 55.4%; }
+  .hair-word { top: 62%; right: 59%; }
 }
 
 @media (orientation: portrait) {
+  .worlds { background-position: center, 20% center; }
   .hero-title {
     width: min(100%, 66.667svh);
     font-size: min(10.3vw, 8svh);

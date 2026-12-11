@@ -1,6 +1,5 @@
 const worlds = document.querySelector('.worlds');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let startTimer;
 let started = false;
 
 function sectionIsReady() {
@@ -11,26 +10,12 @@ function sectionIsReady() {
 }
 
 function resetTools() {
-  clearTimeout(startTimer);
   started = false;
   worlds.classList.remove('is-visible');
   worlds.classList.toggle('tools-pending', !reducedMotion.matches);
 }
 
-function startTools() {
-  // Visibility can change after the timer was scheduled.
-  if (!sectionIsReady()) {
-    resetTools();
-    return;
-  }
-
-  started = true;
-  worlds.classList.remove('tools-pending');
-  worlds.classList.add('is-visible');
-}
-
 function scheduleTools() {
-  clearTimeout(startTimer);
 
   if (reducedMotion.matches) {
     worlds.classList.remove('tools-pending');
@@ -43,7 +28,11 @@ function scheduleTools() {
     return;
   }
 
-  if (!started) startTimer = setTimeout(startTools, 450);
+  if (!started) {
+    started = true;
+    worlds.classList.remove('tools-pending');
+    worlds.classList.add('is-visible');
+  }
 }
 
 addEventListener('scroll', scheduleTools, { passive: true });

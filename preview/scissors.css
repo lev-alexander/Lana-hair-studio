@@ -3,7 +3,7 @@
   --pivot-y: 50.29%;
   --display-angle: -19deg;
   position: absolute;
-  top: 10%;
+  top: 12%;
   left: 5%;
   z-index: 1;
   width: min(42vw, 67svh, 640px);
@@ -114,9 +114,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .tools-pending .scissors,
+  .tools-pending .hair-bundle {
+    opacity: 0;
+  }
+
   .worlds.is-visible .scissors,
   .worlds.is-visible .hair-bundle {
-    animation: tools-enter 850ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: tools-enter 1100ms cubic-bezier(.22, 1, .36, 1) both;
   }
 
   .scissors {
@@ -128,7 +133,7 @@
   }
 
   .worlds.is-visible .scissor-half {
-    animation: scissor-cut 520ms 620ms cubic-bezier(.45, 0, .68, 1) both;
+    animation: scissor-cut 1800ms 1100ms cubic-bezier(.45, 0, .68, 1) both;
   }
 }
 
@@ -156,11 +161,13 @@
 
 @media (max-width: 700px) {
   .scissors {
-    left: 6%;
-    width: min(61vw, 55svh, 390px);
+    top: 8%;
+    left: 2%;
+    width: min(85vw, 68svh, 560px);
   }
 
   .hair-bundle {
+    --offset-y: 53%;
     left: 95%;
     height: min(82svh, 138vw, 630px);
   }

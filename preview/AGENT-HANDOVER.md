@@ -1,6 +1,6 @@
 # Lana Hair Studio — agent handover
 
-Updated 10 December 2026. The editorial update affects the page and product-animation layers. The garden renderer, assets and motion solver still use the independent-lock build documented below.
+Updated 11 December 2026. The editorial update affects the page and product-animation layers. The garden renderer, assets and motion solver still use the independent-lock build documented below.
 
 ## Editorial brief and implementation
 
@@ -15,7 +15,7 @@ Updated 10 December 2026. The editorial update affects the page and product-anim
 
 The wide landscape hero uses larger type and a lower display optical size to keep the fine Bodoni strokes legible. The centre panel uses a centred monochrome flower placeholder inspired by the reference, with a dark CSS wash behind the product cutouts and headline.
 
-`scissors.css` owns the artwork placement, sprites and cut timing. `site.js` cues the cut once when the second panel is in view. The base CSS shows the resting pose if the animation is unavailable or reduced motion is enabled.
+`scissors.css` owns the artwork placement, sprites and cut timing. `site.js` cues the sequence once after at least 90% of the section (or viewport, for an oversized panel) is visible and scrolling has settled for 450ms. Scrolling away, resizing or hiding the page cancels the pending start. The entrance lasts 1.1 seconds, then the blades close over 1.8 seconds. Mobile scissors use 85vw, capped by viewport height. Pending tools are hidden only when JavaScript and standard motion are enabled. The base CSS shows the resting pose if the animation is unavailable or reduced motion is enabled.
 
 ## Resume here
 
@@ -27,13 +27,13 @@ The wide landscape hero uses larger type and a lower display optical size to kee
 - **Approved visual baseline:** `assets/garden/poster.png` in the source branch (`preview/assets/garden/poster.png` on main). This transparent Cycles still is also the loading/error fallback.
 - **Approval boundary:** Lev approved the Blender shape and subsequent blonde/flower look. He rejected both the first pale browser conversion and the later whole-image warp. The latest independent-lock interaction was delivered on 9 December; it has not yet received explicit follow-up approval.
 - **Current interaction:** cursor/finger strokes drive separate locks; flowers follow nearby locks; butterflies fly and flap. No interaction buttons, camera zoom, shared radial warp or timed hair pulse.
-- **Verification boundary:** motion and appearance were rendered and inspected using standalone Mesa EGL/GLES3 software GPU. The cloud browser has WebGL disabled. Real browser/device GPU appearance, touch feel and phone performance still require testing.
+- **Verification boundary:** the current six-butterfly runtime has been checked in headless Chromium with software WebGL, in addition to the historical Mesa checks below. Physical phone GPU performance and Safari touch feel still require testing.
 
 ## Project and art direction
 
 Lana supplies virgin European hair to wigmakers, hair designers and extension specialists. The site is a white, high-fashion business card rather than a shop. Preserve the supplied copy and avoid inventing clients or awards.
 
-The hero is the approved suspended blonde groom: full sideways-swept crown, loose asymmetric waves, soft tapered ends, small upper-right reveal of the black mannequin/neck, square plate facing away and a cord anchored to the top. Eight stemless flower heads sit within the hair; three cream butterflies float around it. Shape and mannequin proportions took many Blender passes. Do not casually replace the model, flatten the crown or add procedural frizz to conceal a silhouette problem.
+The hero is the approved suspended blonde groom: full sideways-swept crown, loose asymmetric waves, soft tapered ends, small upper-right reveal of the black mannequin/neck, square plate facing away and a cord anchored to the top. Eight stemless flower heads sit within the hair; six pastel butterflies float around it. Shape and mannequin proportions took many Blender passes. Do not casually replace the model, flatten the crown or add procedural frizz to conceal a silhouette problem.
 
 The three page sections are:
 
@@ -77,7 +77,7 @@ The packer normalises per-lock alpha in optical-density space so their composite
 
 These caches are already display-referred. Keep `NoColorSpace` sampling and no extra exposure, lights or tone mapping in these shaders. Hair outputs premultiplied RGB once and uses premultiplied normal blending with `depthWrite:false`. Do not reintroduce translucent per-fibre depth writes or double colour conversion.
 
-Flowers and mannequin retain native mesh geometry with view-dependent approved appearance. Flowers draw after the hair shells (`renderOrder:100`): their cache already includes foreground-strand occlusion, and drawing another hair shadow over it produced dark petal patches. Butterfly RGB is padded into transparent image regions so folded native wings do not expose black sampling holes.
+Flowers and mannequin retain native mesh geometry with view-dependent approved appearance. Flowers draw after the hair shells (`renderOrder:100`): their cache already includes foreground-strand occlusion, and drawing another hair shadow over it produced dark petal patches. Butterfly RGB is padded into transparent image regions so folded native wings do not expose black sampling holes. Six butterfly rigs use the three original native geometries. Three copies sit further out to either side. Each rig has its own pink, blue, lilac, mint, peach or pale-yellow tint, applied to bright wing areas while keeping dark veins and bodies. These browser additions reuse the approved exports and need no Blender rebake. The loading/error poster still depicts the original three cream butterflies.
 
 The camera stays fixed to the approved angle. Blender front camera is approximately `(0.1,-10,2.27)`, orthographic scale 4.65, 1024×1536 baseline. Coordinate conversion is Blender `(x,y,z)` → Three `(x,z,-y)`. Responsive fitting retains the source crop/contain relationship; the cord extends above it on tall screens.
 
@@ -142,7 +142,7 @@ Browser checks verified the deployed version, zero interaction buttons and no ho
 
 Known architectural limits: fixed-camera appearance rather than fully relightable/orbitable hair; eight lock shells rather than strand collisions; approximate depth and layer ordering; baked occlusion on flowers; view-dependent butterfly back surfaces. Extreme deformation can reveal cache/layer artefacts. Preserve the approved appearance while tuning motion; do not promise an arbitrary-view Cycles match.
 
-For a real-browser check, inspect `window.gardenDiagnostics`: expected mode is `independent-layered-lock-springs`, eight locks, twelve nodes per lock, three butterflies; frame and pointer-stroke counts should advance. If only the still appears, inspect console and asset requests. The fallback can mean WebGL failure **or** an asset/module loading error; do not assume the user's browser has the same disabled-WebGL limitation as the cloud browser.
+For a real-browser check, inspect `window.gardenDiagnostics`: expected mode is `independent-layered-lock-springs`, eight locks, twelve nodes per lock, six butterflies; frame and pointer-stroke counts should advance. `butterflyPastels` and `butterflyPositions` expose the runtime palette and positions. If only the still appears, inspect console and asset requests. The fallback can mean WebGL failure **or** an asset/module loading error; do not assume the user's browser has the same disabled-WebGL limitation as the cloud browser.
 
 ## Publishing and handoff discipline
 

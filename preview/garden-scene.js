@@ -1,11 +1,16 @@
 import * as T from './vendor/three.min.js';
 import {LockPhysics,alongAtY} from './hair-physics.js';
-import {HAIR_VERTEX,HAIR_FRAGMENT,OBJECT_VERTEX,OBJECT_FRAGMENT} from './hair-shaders.js';
+import {HAIR_VERTEX,HAIR_FRAGMENT,OBJECT_VERTEX,OBJECT_FRAGMENT,BUTTERFLY_FRAGMENT} from './hair-shaders.js?v=pastel-6';
 
 const host=document.querySelector('#stage');
 const base=new URL('./assets/garden/',import.meta.url),layers=new URL('layers/',base);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const audit=new URLSearchParams(location.search).has('render-audit');
+// Display-referred pastel tints keep the baked wing veins and darker bodies.
+const butterflyPastels=[
+ [1,.80,.90], [.78,.88,1], [.85,.81,1],
+ [.79,1,.88], [1,.88,.75], [.98,.97,.77]
+];
 let renderer;
 async function unpack(name){const r=await fetch(new URL(name,base));if(!r.ok)throw Error(name+': '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}
 const textureCache=new Map();
@@ -28,7 +33,14 @@ async function start(){
  const vectors=meta.locks.map(()=>Array.from({length:12},()=>new T.Vector3()));
  const native=[];const insects=new Map();
  const objectMaterial=map=>new T.ShaderMaterial({uniforms:{beauty:{value:map}},vertexShader:OBJECT_VERTEX,fragmentShader:OBJECT_FRAGMENT,side:T.DoubleSide,transparent:false,depthWrite:true,toneMapped:false});
- const nativeMaterials={flowers:objectMaterial(flowersMap),butterflies:objectMaterial(butterfliesMap),head:objectMaterial(headMap)};
+ const nativeMaterials={flowers:objectMaterial(flowersMap),head:objectMaterial(headMap)};
+ function butterflyMaterial(index){
+  return new T.ShaderMaterial({
+   uniforms:{beauty:{value:butterfliesMap},pastel:{value:new T.Vector3(...butterflyPastels[index])}},
+   vertexShader:OBJECT_VERTEX,fragmentShader:BUTTERFLY_FRAGMENT,
+   side:T.DoubleSide,transparent:false,depthWrite:true,toneMapped:false
+  });
+ }
  // The approved flower cache already includes crossing foreground fibres.
  // Draw it after the hair shells so those shadows are not applied a second time.
  nativeMaterials.flowers.transparent=true;nativeMaterials.flowers.premultipliedAlpha=true;
@@ -39,7 +51,7 @@ async function start(){
   const p=new Float32Array(ornaments,g.offset,g.vertices*3),ix=new Uint32Array(ornaments,g.offset+g.vertices*36,g.indices);
   const geo=geometry(p,ix,reference(p,g.origin));
   const kind=g.butterfly?'butterflies':g.name==='Mannequin'?'head':'flowers';
-  const mesh=new T.Mesh(geo,nativeMaterials[kind]);mesh.name=g.name;mesh.frustumCulled=false;if(kind==='flowers')mesh.renderOrder=100;
+  const mesh=new T.Mesh(geo,g.butterfly?butterflyMaterial(Number(g.root.slice(-2))-1):nativeMaterials[kind]);mesh.name=g.name;mesh.frustumCulled=false;if(kind==='flowers')mesh.renderOrder=100;
   if(g.butterfly){
    let insect=insects.get(g.root);
    if(!insect){const rig=new T.Group();rig.position.fromArray(g.origin);scene.add(rig);const i=Number(g.root.slice(-2))-1,roll=[-.42,.60,-.32][i];insect={rig,base:rig.position.clone(),wings:[],index:i,axis:new T.Vector3(-Math.sin(roll),Math.cos(roll)*Math.sin(Math.PI/2+.15),-Math.cos(roll)*Math.cos(Math.PI/2+.15)).normalize()};insects.set(g.root,insect);}
@@ -48,6 +60,26 @@ async function start(){
    mesh.position.fromArray(g.origin);scene.add(mesh);
    if(kind==='flowers'){const lock=nearestLock(g.origin);native.push({mesh,base:mesh.position.clone(),lock,along:alongAtY(g.origin[1],meta.locks[lock].guide)});}
   }
+ }
+ // Each copy retains the native meshes, reference UVs and the source wing hinges.
+ const extraButterflies=[
+  {source:'Butterfly 01',position:[1.12,3.58,.06],scale:.90},
+  {source:'Butterfly 02',position:[-1.07,2.86,.04],scale:1.02},
+  {source:'Butterfly 03',position:[1.08,1.46,.05],scale:.92}
+ ];
+ for(const [extraIndex,placement] of extraButterflies.entries()){
+  const source=insects.get(placement.source),index=extraIndex+3;
+  const rig=source.rig.clone(true);
+  rig.name='Pastel butterfly '+(index+1);
+  rig.position.fromArray(placement.position);rig.scale.setScalar(placement.scale);
+  const wings=[];
+  rig.children.forEach((mesh,childIndex)=>{
+   mesh.material=mesh.material.clone();
+   mesh.material.uniforms.pastel.value.set(...butterflyPastels[index]);
+   if(source.wings.includes(source.rig.children[childIndex]))wings.push(mesh);
+  });
+  scene.add(rig);
+  insects.set(rig.name,{rig,base:rig.position.clone(),wings,index,axis:source.axis.clone()});
  }
  const order=meta.locks.map((l,i)=>({i,z:l.meanDepth})).sort((a,b)=>a.z-b.z).map(x=>x.i);
  for(let k=0;k<meta.locks.length;k++){
@@ -68,7 +100,7 @@ async function start(){
  host.addEventListener('pointermove',pointer,{passive:true});host.addEventListener('pointerdown',e=>{previous=null;pointer(e);},{passive:true});
  for(const n of ['pointerleave','pointerup','pointercancel'])host.addEventListener(n,()=>{previous=null;},{passive:true});
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{rootMargin:'80px'}).observe(host);
- const diagnostics={mode:'independent-layered-lock-springs',locks:8,nodesPerLock:12,sourceFibres:15600,butterflies:insects.size,frame:0,maxDisplacement:0,pointerStrokes:0};window.gardenDiagnostics=diagnostics;
+ const diagnostics={mode:'independent-layered-lock-springs',locks:8,nodesPerLock:12,sourceFibres:15600,butterflies:insects.size,butterflyPastels,butterflyPositions:[...insects.values()].map(insect=>insect.base.toArray()),frame:0,maxDisplacement:0,pointerStrokes:0};window.gardenDiagnostics=diagnostics;
  const originalStroke=solver.stroke.bind(solver);solver.stroke=(...args)=>{diagnostics.pointerStrokes++;originalStroke(...args);};
  function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||.016,.04);last=now;if(!visible||document.hidden)return;if(!audit){time+=dt;solver.step(dt);}
   for(let k=0;k<8;k++)for(let n=0;n<12;n++){const p=solver.offsets[k][n];vectors[k][n].set(p.x,0,p.z);}

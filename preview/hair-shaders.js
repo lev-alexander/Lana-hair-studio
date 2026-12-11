@@ -23,3 +23,17 @@ export const OBJECT_FRAGMENT=`
   uniform sampler2D beauty;varying vec2 vUv;
   void main(){vec4 c=texture2D(beauty,vUv);if(c.a<=0.)discard;gl_FragColor=vec4(c.rgb,1.);}
 `;
+
+export const BUTTERFLY_FRAGMENT=`
+  uniform sampler2D beauty;
+  uniform vec3 pastel;
+  varying vec2 vUv;
+  void main() {
+    vec4 c=texture2D(beauty,vUv);
+    if(c.a<=0.)discard;
+    float lightness=dot(c.rgb,vec3(.2126,.7152,.0722));
+    float wingMask=smoothstep(.12,.65,lightness);
+    vec3 colour=mix(c.rgb,lightness*pastel,.8*wingMask);
+    gl_FragColor=vec4(colour,1.);
+  }
+`;

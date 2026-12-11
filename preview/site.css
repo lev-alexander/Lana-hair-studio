@@ -249,3 +249,16 @@ footer a:last-child { justify-self: end; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Continue the cord through the letterbox above the portrait fallback. */
+@media (orientation: portrait) {
+  #stage:not(.is-ready)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 59.7%;
+    width: 1px;
+    height: max(0px, calc(50% - 75vw + 1px));
+    background: #777166;
+  }
+}
